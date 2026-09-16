@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="300dp"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- Profile Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="170dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#1565C0"
+        android:padding="20dp">
+        <ImageView
+            android:id="@+id/drawer_profile_photo"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:src="@android:drawable/ic_menu_camera"
+            android:scaleType="centerCrop"
+            android:background="#FFFFFF"
+            android:contentDescription="Profile Photo" />
+
+        <TextView
+            android:id="@+id/tv_drawer_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="LTU Student"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_drawer_email"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="student@gmail.com"
+            android:textColor="#E3F2FD"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+    <!-- Menu Items -->
+
+    <TextView
+        android:id="@+id/menu_profile"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:text="👤   Profile"
+        android:textColor="#243B5A"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/menu_about"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:text="ℹ️   About"
+        android:textColor="#243B5A"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/menu_feedback"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:text="💬   Feedback"
+        android:textColor="#243B5A"
+        android:textSize="16sp" />
+
+    <!-- Spacer -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/menu_logout"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:text="🚪   Log Out"
+        android:textColor="#D32F2F"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

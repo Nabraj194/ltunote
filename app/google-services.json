@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "971725642198",
+    "project_id": "camus-archive",
+    "storage_bucket": "camus-archive.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:971725642198:android:b70bf53778d567a0aa2c77",
+        "android_client_info": {
+          "package_name": "com.example.ltunote"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCorxL1YJN5gokt8B41KhbgvThulxt2r5c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

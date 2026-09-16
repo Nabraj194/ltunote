@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Notification"
+            android:textSize="14sp"
+            android:textColor="#777777"/>
+
+        <TextView
+            android:id="@+id/tv_detail_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Notification Title"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#111111"
+            android:layout_marginTop="10dp"/>
+
+        <TextView
+            android:id="@+id/tv_detail_type"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="General"
+            android:textSize="14sp"
+            android:textColor="#1BA8E9"
+            android:layout_marginTop="8dp"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#DDDDDD"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="15dp"/>
+
+        <TextView
+            android:id="@+id/tv_detail_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Notification message"
+            android:textSize="17sp"
+            android:textColor="#333333"
+            android:lineSpacingExtra="5dp"/>
+
+        <TextView
+            android:id="@+id/tv_detail_file_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📎 attachment.pdf"
+            android:textSize="15sp"
+            android:textColor="#333333"
+            android:layout_marginTop="25dp"
+            android:padding="12dp"
+            android:background="#E8F5FC"/>
+
+        <Button
+            android:id="@+id/btn_open_file"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Open Attachment"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
