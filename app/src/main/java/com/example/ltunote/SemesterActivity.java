@@ -31,6 +31,7 @@ public class SemesterActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_semester);
 
@@ -40,7 +41,10 @@ public class SemesterActivity extends AppCompatActivity {
         TextView tvFacultyTitle = findViewById(R.id.tv_faculty_title);
         tvFacultyTitle.setText(facultyName != null ? facultyName : "Faculty");
 
-        findViewById(R.id.toolbar).setOnClickListener(v -> finish());
+        com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        if (toolbar != null) {
+            toolbar.setNavigationOnClickListener(v -> finish());
+        }
 
         RecyclerView rvSemesters = findViewById(R.id.rv_semesters);
         rvSemesters.setLayoutManager(new GridLayoutManager(this, 2));

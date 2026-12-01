@@ -6,12 +6,15 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.app.AlertDialog;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SwitchCompat;
+import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -74,6 +77,7 @@ public class FacultyActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_faculty);
@@ -92,6 +96,31 @@ public class FacultyActivity extends AppCompatActivity {
         // =================================================
 
         drawerLayout = findViewById(R.id.drawer_layout);
+
+        android.view.View btnCloseDrawer = findViewById(R.id.btn_close_drawer);
+        if (btnCloseDrawer != null) {
+            btnCloseDrawer.setOnClickListener(v -> drawerLayout.closeDrawer(GravityCompat.END));
+        }
+
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (drawerLayout != null && drawerLayout.isDrawerOpen(GravityCompat.END)) {
+                    drawerLayout.closeDrawer(GravityCompat.END);
+                } else {
+                    showExitConfirmationDialog();
+                }
+            }
+        });
+
+        // Dark mode switch listener
+        SwitchCompat switchDarkMode = findViewById(R.id.switch_dark_mode);
+        if (switchDarkMode != null) {
+            switchDarkMode.setChecked(ThemeManager.isDarkMode(this));
+            switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                ThemeManager.setDarkMode(FacultyActivity.this, isChecked);
+            });
+        }
 
         // =================================================
         // NOTIFICATION BUTTON
@@ -140,7 +169,7 @@ public class FacultyActivity extends AppCompatActivity {
 
         btnMenu.setOnClickListener(v -> {
 
-            drawerLayout.openDrawer(Gravity.END);
+            drawerLayout.openDrawer(GravityCompat.END);
 
         });
 
@@ -184,7 +213,7 @@ public class FacultyActivity extends AppCompatActivity {
 
         profile.setOnClickListener(v -> {
 
-            drawerLayout.closeDrawer(Gravity.END);
+            drawerLayout.closeDrawer(GravityCompat.END);
 
             Intent intent =
                     new Intent(
@@ -204,13 +233,31 @@ public class FacultyActivity extends AppCompatActivity {
 
         about.setOnClickListener(v -> {
 
-            drawerLayout.closeDrawer(Gravity.END);
+            drawerLayout.closeDrawer(GravityCompat.END);
 
             Intent intent =
                     new Intent(FacultyActivity.this, AboutActivity.class);
 
             startActivity(intent);
         });
+
+        // =================================================
+        // EXTRA DOSE
+        // =================================================
+        View cardExtraDose = findViewById(R.id.card_extra_dose);
+        if (cardExtraDose != null) {
+            cardExtraDose.setOnClickListener(v -> {
+                startActivity(new Intent(FacultyActivity.this, ExtraDoseActivity.class));
+            });
+        }
+
+        TextView extraDose = findViewById(R.id.menu_extra_dose);
+        if (extraDose != null) {
+            extraDose.setOnClickListener(v -> {
+                drawerLayout.closeDrawer(GravityCompat.END);
+                startActivity(new Intent(FacultyActivity.this, ExtraDoseActivity.class));
+            });
+        }
         // =================================================
         // FEEDBACK
         // =================================================
@@ -219,7 +266,7 @@ public class FacultyActivity extends AppCompatActivity {
 
         feedback.setOnClickListener(v -> {
 
-            drawerLayout.closeDrawer(Gravity.END);
+            drawerLayout.closeDrawer(GravityCompat.END);
 
             final EditText feedbackInput =
                     new EditText(FacultyActivity.this);
@@ -622,5 +669,14 @@ public class FacultyActivity extends AppCompatActivity {
 
                 });
 
+    }
+
+    private void showExitConfirmationDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Exit App")
+                .setMessage("Do you want to exit?")
+                .setPositiveButton("Yes", (dialog, which) -> finishAffinity())
+                .setNegativeButton("No", null)
+                .show();
     }
 }

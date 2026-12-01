@@ -1,27 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="300dp"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="@color/surface">
 
     <!-- Profile Header -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="170dp"
+        android:layout_height="220dp"
         android:orientation="vertical"
         android:gravity="center"
-        android:background="#1565C0"
-        android:padding="20dp">
+        android:background="?attr/colorPrimary"
+        android:padding="16dp">
+
+        <!-- Close Drawer Arrow -->
+        <ImageView
+            android:id="@+id/btn_close_drawer"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="end"
+            android:padding="4dp"
+            android:src="@drawable/ic_arrow_forward"
+            app:tint="@android:color/white"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Close menu" />
+
         <ImageView
             android:id="@+id/drawer_profile_photo"
             android:layout_width="70dp"
             android:layout_height="70dp"
             android:src="@android:drawable/ic_menu_camera"
             android:scaleType="centerCrop"
-            android:background="#FFFFFF"
+            android:background="@android:color/white"
             android:contentDescription="Profile Photo" />
 
         <TextView
@@ -30,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="LTU Student"
-            android:textColor="#FFFFFF"
+            android:textColor="@android:color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -54,7 +68,7 @@
         android:gravity="center_vertical"
         android:paddingStart="24dp"
         android:text="👤   Profile"
-        android:textColor="#243B5A"
+        android:textColor="@color/text_primary"
         android:textSize="16sp" />
 
     <TextView
@@ -64,7 +78,7 @@
         android:gravity="center_vertical"
         android:paddingStart="24dp"
         android:text="ℹ️   About"
-        android:textColor="#243B5A"
+        android:textColor="@color/text_primary"
         android:textSize="16sp" />
 
     <TextView
@@ -74,8 +88,53 @@
         android:gravity="center_vertical"
         android:paddingStart="24dp"
         android:text="💬   Feedback"
-        android:textColor="#243B5A"
+        android:textColor="@color/text_primary"
         android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/menu_extra_dose"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:text="💡   Extra Dose"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp" />
+
+    <!-- Dark Mode -->
+    <LinearLayout
+        android:id="@+id/dark_mode_row"
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="18dp">
+
+        <TextView
+            android:id="@+id/tv_dark_mode"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:text="🌙   Dark Mode"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_dark_mode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="Enable or disable dark mode" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:background="@color/divider" />
 
     <!-- Spacer -->
     <View

@@ -28,13 +28,14 @@ public class ProfileActivity extends AppCompatActivity {
     private TextView tvInfoRole;
     private TextView tvMemberSince;
 
-    private TextView btnBack;
+    private ImageView btnBack;
     private Button btnEditProfile;
 
     private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_profile);

@@ -30,6 +30,8 @@
         <activity android:name=".EditProfileActivity"/>
         <activity android:name=".AdminManageNotificationsActivity"/>
         <activity android:name=".NotificationDetailActivity"/>
+        <activity android:name=".ExtraDoseActivity"/>
+        <activity android:name=".AdminManageExtraDoseActivity"/>
         <activity android:name=".AboutActivity"
             android:exported="false" />
 

@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,25 +42,20 @@ public class BrowseActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_browse);
 
         firestore = FirebaseFirestore.getInstance();
 
         facultyId = getIntent().getStringExtra(EXTRA_FACULTY_ID);
-        String facultyName = getIntent().getStringExtra(EXTRA_FACULTY_NAME);
         semester = getIntent().getStringExtra(EXTRA_SEMESTER);
 
         com.google.android.material.appbar.MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setTitle((facultyName != null ? facultyName : "Subjects")
-                + (semester != null ? " · " + semester : ""));
-
-        TextView tvLogout = findViewById(R.id.tv_logout);
-        tvLogout.setOnClickListener(v -> {
-            FirebaseAuth.getInstance().signOut();
-            startActivity(new Intent(this, MainActivity.class));
-            finish();
-        });
+        if (toolbar != null) {
+            toolbar.setTitle(semester != null ? semester : "Subjects");
+            toolbar.setNavigationOnClickListener(v -> finish());
+        }
 
         rvCourses = findViewById(R.id.rv_courses);
         rvCourses.setLayoutManager(new LinearLayoutManager(this));

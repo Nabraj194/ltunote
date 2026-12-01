@@ -46,6 +46,7 @@ public class AdminUploadActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_upload);
 
@@ -93,6 +94,7 @@ public class AdminUploadActivity extends AppCompatActivity {
         for (int i = 1; i <= 8; i++) {
             semesters.add("Semester " + i);
         }
+        semesters.add("Extra Dose");
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_dropdown_item, semesters);
         spSemester.setAdapter(adapter);

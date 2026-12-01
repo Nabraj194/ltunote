@@ -39,7 +39,7 @@ public class EditProfileActivity extends AppCompatActivity {
 
     private TextView tvRole;
     private TextView tvMemberSince;
-    private TextView btnBack;
+    private ImageView btnBack;
 
     private Button btnSave;
 
@@ -139,6 +139,7 @@ public class EditProfileActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_edit_profile);

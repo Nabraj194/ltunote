@@ -46,6 +46,7 @@ public class AdminManageSubjectsActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.applyTheme(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_manage_subjects);
 
@@ -88,6 +89,7 @@ public class AdminManageSubjectsActivity extends AppCompatActivity {
         for (int i = 1; i <= 8; i++) {
             semesters.add("Semester " + i);
         }
+        semesters.add("Extra Dose");
         spSemester.setAdapter(new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_dropdown_item, semesters));
     }

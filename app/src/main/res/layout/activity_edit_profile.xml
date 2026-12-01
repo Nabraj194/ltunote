@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F4F7FB">
+    android:background="@color/background">
 
     <!-- Header -->
     <LinearLayout
@@ -13,18 +13,18 @@
         android:layout_height="70dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:background="#1565C0"
+        android:background="@color/student_primary"
         android:paddingStart="8dp"
         android:paddingEnd="18dp">
 
-        <TextView
+        <ImageView
             android:id="@+id/btn_back"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:gravity="center"
-            android:text="‹"
-            android:textColor="#FFFFFF"
-            android:textSize="38sp"
+            android:padding="12dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/white"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
             android:contentDescription="Back" />
@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Edit Profile"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -62,13 +62,14 @@
                 android:contentDescription="Profile Photo"
                 android:clickable="true"
                 android:focusable="true" />
+
             <!-- Name Label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="30dp"
                 android:text="Full Name"
-                android:textColor="#475569"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -83,8 +84,8 @@
                 android:inputType="textPersonName"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
-                android:textColor="#1E293B"
-                android:textColorHint="#94A3B8"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
                 android:textSize="15sp" />
 
             <!-- Email Label -->
@@ -93,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="Email"
-                android:textColor="#475569"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -108,8 +109,8 @@
                 android:inputType="textEmailAddress"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
-                android:textColor="#1E293B"
-                android:textColorHint="#94A3B8"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
                 android:textSize="15sp" />
 
             <!-- Role -->
@@ -118,7 +119,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
                 android:text="Role"
-                android:textColor="#475569"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -128,10 +129,10 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="7dp"
                 android:gravity="center_vertical"
-                android:background="#E8EDF3"
+                android:background="@drawable/bg_input_field"
                 android:paddingStart="16dp"
                 android:text="Student"
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="15sp" />
 
             <!-- Member Since -->
@@ -140,7 +141,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="Member Since"
-                android:textColor="#475569"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -150,23 +151,23 @@
                 android:layout_height="50dp"
                 android:layout_marginTop="7dp"
                 android:gravity="center_vertical"
-                android:background="#E8EDF3"
+                android:background="@drawable/bg_input_field"
                 android:paddingStart="16dp"
                 android:text="September 2026"
-                android:textColor="#64748B"
+                android:textColor="@color/text_secondary"
                 android:textSize="15sp" />
 
             <!-- Save Button -->
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_save"
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:layout_marginTop="30dp"
                 android:text="Save Changes"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/white"
                 android:textSize="15sp"
                 android:textStyle="bold"
-                android:backgroundTint="#1565C0" />
+                app:backgroundTint="@color/student_primary" />
 
         </LinearLayout>
 

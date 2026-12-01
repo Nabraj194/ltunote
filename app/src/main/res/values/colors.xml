@@ -1,39 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="app_background">#F4F7FB</color>
+    <color name="drawer_background">#FFFFFF</color>
+    <color name="header_text">#FFFFFF</color>
+    <color name="header_secondary_text">#DCE9FF</color>
+    <color name="primary_blue">#1565C0</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
 
-    <!-- ===== BLUE — primary / student-facing ===== -->
-    <color name="blue_primary">#1565C0</color>
-    <color name="blue_primary_dark">#0D47A1</color>
-    <color name="blue_primary_light">#5E92F3</color>
-    <color name="blue_accent">#2196F3</color>
-
-    <!-- ===== RED — admin / alerts / destructive ===== -->
-    <color name="red_admin">#C62828</color>
-    <color name="red_admin_dark">#8E0000</color>
-    <color name="red_alert">#E53935</color>
-    <color name="red_alert_light">#FFCDD2</color>
-
-    <!-- ===== Neutrals ===== -->
-    <color name="background">#FAFAFA</color>
+    <color name="background">#F4F7FB</color>
     <color name="surface">#FFFFFF</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
-    <color name="divider">#E0E0E0</color>
+    <color name="divider">#E2E8F0</color>
     <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
-
-    <!-- ===== Functional aliases (use these in layouts) ===== -->
-    <!-- Student areas: login, browse, course detail, downloads -->
-    <color name="student_primary">@color/blue_primary</color>
-    <color name="student_accent">@color/blue_accent</color>
-
-    <!-- Admin areas: admin login, upload, delete -->
-    <color name="admin_primary">@color/red_admin</color>
-
-    <!-- Alerts / warnings: duplicate-upload warning, report issue, errors -->
-    <color name="alert_primary">@color/red_alert</color>
-    <color name="alert_background">@color/red_alert_light</color>
-
+    <color name="student_primary">#1565C0</color>
+    <color name="student_accent">#0D47A1</color>
+    <color name="admin_primary">#DC2626</color>
+    <color name="blue_primary">#1565C0</color>
+    <color name="red_admin">#DC2626</color>
+    <color name="alert_primary">#DC2626</color>
 </resources>
-
-

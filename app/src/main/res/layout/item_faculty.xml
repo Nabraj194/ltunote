@@ -79,7 +79,7 @@
             android:layout_height="24dp"
             android:contentDescription="Open department"
             android:src="@drawable/ic_arrow_forward"
-            app:tint="#1565C0" />
+            app:tint="@color/primary_blue" />
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>
